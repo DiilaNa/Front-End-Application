@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import ijseLogo from '../assets/education-icons/Ijse.jpg';
+import esoftLogo from '../assets/education-icons/esoft.webp';
+import '../styles/about.css';
+
+const educationCommits = [
+  {
+    branch: 'feat/uom-external',
+    hash: '2027a1f',
+    period: '2027 – Upcoming',
+    institution: 'University of Moratuwa (External)',
+    degree: 'External Degree Programme (IT / Computing)',
+    description: 'Starting external undergraduate studies at University of Moratuwa in 2027 to further deepen computer science and engineering foundations.',
+    logo: null,
+    initials: 'UOM',
+    active: true,
+  },
+  {
+    branch: 'feat/ijse-bsc',
+    hash: '2024c8d',
+    period: '2024 – Present',
+    institution: 'IJSE (Institute of Software Engineering)',
+    degree: 'BSc (Hons) in Computer Science (Top-up Degree)',
+    description: 'Focused on full-stack software engineering, enterprise Java/Spring Boot architectures, database systems, and applied computing.',
+    logo: ijseLogo,
+    initials: 'IJSE',
+    active: false,
+  },
+  {
+    branch: 'init/esoft-diploma',
+    hash: '2023e01',
+    period: '2023 – 2024',
+    institution: 'ESOFT Metro Campus',
+    degree: 'Dual Diploma in IT & English',
+    description: 'Built core foundations in Information Technology, programming fundamentals, and professional communication.',
+    logo: esoftLogo,
+    initials: 'ESOFT',
+    active: false,
+  },
+];
+---
+
+<section id="about" class="section-container">
+  <div class="section-header">
+    <span class="section-badge">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+      <span>About & Education</span>
+    </span>
+    <h2 class="section-title">Education Git History</h2>
+    <p class="section-subtitle">
+      My academic journey tracked like a clean Git branch timeline
+    </p>
+  </div>
+
+  <div class="about-git-wrapper">
+    <div class="git-terminal-bar">
+      <span class="git-terminal-dots">
+        <span class="dot-r"></span>
+        <span class="dot-y"></span>
+        <span class="dot-g"></span>
+      </span>
+      <span>git log --graph --branches --education</span>
+    </div>
+
+    <div class="git-graph-list">
+      {educationCommits.map((item) => (
+        <article class={`git-commit-item ${item.active ? 'is-active' : ''}`}>
+          <span class="git-node" aria-hidden="true"></span>
+          <div class="git-card">
+            <div class="git-card-meta">
+              <span class="git-branch-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                <span>{item.branch}</span>
+              </span>
+              <span class="git-hash-date">
+                <span class="git-hash">{item.hash}</span>
+                <span>{item.period}</span>
+              </span>
+            </div>
+
+            <div class="git-card-body">
+              <div class="edu-logo-box">
+                {item.logo ? (
+                  <Image src={item.logo} alt={item.institution} class="edu-logo-img" width={120} height={120} />
+                ) : (
+                  <span class="edu-logo-badge">{item.initials}</span>
+                )}
+              </div>
+
+              <div class="edu-info">
+                <h3>{item.institution}</h3>
+                <p class="edu-degree">{item.degree}</p>
+                <p class="edu-desc">{item.description}</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="about-footer-pill">
+      <span>Continuously learning and committing to growth 🚀</span>
+    </div>
+  </div>
+</section>
