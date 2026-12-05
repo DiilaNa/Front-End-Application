@@ -1,0 +1,233 @@
+---
+import { Image } from 'astro:assets';
+import '../styles/projects.css';
+
+import movieImg from '../assets/projects/movieRecommenderApp.png';
+import keepifyImg from '../assets/projects/Keepify.png';
+import needitdoneImg from '../assets/projects/HomeOwnerDash.png';
+import smartblogImg from '../assets/projects/SmartBlog.png';
+import dsDashboardImg from '../assets/projects/DS-dashboard.png';
+import bookmeImg from '../assets/projects/Bookme.png';
+import complaintImg from '../assets/projects/ComplaintMngSystem.png';
+import expenseImg from '../assets/projects/Cash-Stash.png';
+import portfolioImg from '../assets/projects/portfolio.png';
+import mentalHealthImg from '../assets/projects/MentalHealthCenter.png';
+import petCareImg from '../assets/projects/PerCareCenter.png';
+import ticTacToeImg from '../assets/projects/tic-tac-toe.png';
+import rpsImg from '../assets/projects/RpsGame.png';
+import chatImg from '../assets/projects/whatsapp.png';
+
+const projects = [
+  {
+    title: 'Movie Recommender App',
+    category: 'Data Science & ML',
+    description: 'A content-based movie recommender system using TF-IDF and cosine similarity to suggest similar movies.',
+    image: movieImg,
+    tech: ['Python', 'Pandas', 'Scikit-learn', 'NumPy', 'Streamlit'],
+    github: 'https://github.com/DiilaNa',
+  },
+  {
+    title: 'KEEPIFY – The Warranty Tracker',
+    category: 'Web Development',
+    description: 'A digital solution to store, track, and manage product warranties in one place.',
+    image: keepifyImg,
+    tech: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
+    github: 'https://github.com/DiilaNa',
+  },
+  {
+    title: 'NEEDITDONE – Household Services Platform',
+    category: 'Java',
+    description: 'A platform that makes it easy to find help for small household jobs and service bookings.',
+    image: needitdoneImg,
+    tech: ['Spring Boot', 'MySQL', 'JavaScript', 'HTML', 'CSS', 'Hibernate'],
+    github: 'https://github.com/DiilaNa',
+  },
+  {
+    title: 'Smart-Blog – Blog Posting Platform',
+    category: 'Web Development',
+    description: 'Self-study project based on MERN Stack focusing on clean UI/UX and secure user interactions.',
+    image: smartblogImg,
+    tech: ['MongoDB', 'React', 'Express.js', 'Node.js', 'TypeScript', 'Tailwind CSS'],
+    github: 'https://github.com/DiilaNa',
+  },
+  {
+    title: 'Hospital Diabetes Readmission Analysis',
+    category: 'Data Science & ML',
+    description: 'Healthcare data science project analyzing diabetic patient readmissions using preprocessing, EDA, and interactive visuals.',
+    image: dsDashboardImg,
+    tech: ['Python', 'Pandas', 'NumPy', 'Plotly', 'Streamlit'],
+    github: 'https://github.com/DiilaNa',
+  },
+  {
+    title: 'BOOKME – Ticket Booking System',
+    category: 'Web Development',
+    description: 'BookMe streamlines campus event ticketing for university students and organizers.',
+    image: bookmeImg,
+    tech: ['TypeScript', 'React', 'Spring Boot', 'MongoDB', 'SASS'],
+    github: 'https://github.com/DiilaNa',
+  },
+  {
+    title: 'Complaint Management System',
+    category: 'Web Development',
+    description: 'A web-based system to manage, track, and resolve user complaints efficiently.',
+    image: complaintImg,
+    tech: ['HTML', 'CSS', 'JSP', 'JavaScript', 'Bootstrap', 'MySQL'],
+    github: 'https://github.com/DiilaNa',
+  },
+  {
+    title: 'Expense Tracker (Cash Stash)',
+    category: 'Mobile App Development',
+    description: 'An Android mobile application developed using React Native to keep track of your expenses.',
+    image: expenseImg,
+    tech: ['React Native', 'Expo Router', 'NativeWind', 'Firebase', 'TypeScript'],
+    github: 'https://github.com/DiilaNa',
+  },
+  {
+    title: 'Portfolio Website Design 01',
+    category: 'Web Development',
+    description: 'Modern, responsive personal portfolio website with smooth animations and clean typography.',
+    image: portfolioImg,
+    tech: ['HTML5', 'CSS3', 'JavaScript'],
+    github: 'https://github.com/DiilaNa',
+  },
+  {
+    title: 'Mental Health Care Center',
+    category: 'Java',
+    description: 'A standalone desktop management application built with JavaFX and Hibernate ORM.',
+    image: mentalHealthImg,
+    tech: ['JavaFX', 'MySQL', 'Hibernate'],
+    github: 'https://github.com/DiilaNa',
+  },
+  {
+    title: 'Pet Care Management System',
+    category: 'Java',
+    description: 'A standalone desktop application to manage veterinary and pet care records.',
+    image: petCareImg,
+    tech: ['JavaFX', 'MySQL'],
+    github: 'https://github.com/DiilaNa',
+  },
+  {
+    title: 'Tic-Tac-Toe AI Game',
+    category: 'Java',
+    description: 'Man vs AI desktop game developed using the Minimax algorithm.',
+    image: ticTacToeImg,
+    tech: ['JavaFX', 'SceneBuilder'],
+    github: 'https://github.com/DiilaNa',
+  },
+  {
+    title: 'Rock Paper Scissor Game',
+    category: 'Java',
+    description: 'Interactive desktop game developed to play Rock Paper Scissors.',
+    image: rpsImg,
+    tech: ['JavaFX', 'SceneBuilder'],
+    github: 'https://github.com/DiilaNa',
+  },
+  {
+    title: 'Group Chat Application',
+    category: 'Web Development',
+    description: 'Real-time group chat application built using Java Sockets.',
+    image: chatImg,
+    tech: ['JavaFX', 'SceneBuilder', 'Sockets'],
+    github: 'https://github.com/DiilaNa',
+  },
+];
+
+const filters = [
+  'All',
+  'Web Development',
+  'Java',
+  'Data Science & ML',
+  'Mobile App Development',
+];
+---
+
+<section id="projects" class="section-container">
+  <div class="section-header">
+    <span class="section-badge">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span>Portfolio</span>
+    </span>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-subtitle">
+      Here are some of my recent projects that showcase my skills and experience
+    </p>
+  </div>
+
+  <div class="projects-filters" role="tablist" aria-label="Filter projects">
+    {filters.map((filter, idx) => (
+      <button
+        type="button"
+        class={`project-filter-btn ${idx === 0 ? 'active' : ''}`}
+        data-project-filter={filter}
+      >
+        {filter}
+      </button>
+    ))}
+  </div>
+
+  <div class="projects-grid">
+    {projects.map((project) => (
+      <article class="project-card" data-project-category={project.category}>
+        <div class="project-thumb-wrap">
+          <Image
+            src={project.image}
+            alt={project.title}
+            class="project-thumb"
+            width={640}
+            height={400}
+          />
+        </div>
+
+        <div class="project-body">
+          <h3 class="project-title">{project.title}</h3>
+          <p class="project-desc">{project.description}</p>
+
+          <div class="project-tags">
+            {project.tech.map((t) => (
+              <span class="project-tag">{t}</span>
+            ))}
+          </div>
+
+          <div class="project-actions">
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={`project-btn ${project.demo ? 'project-btn-secondary' : 'project-btn-primary'}`}
+            >
+              <span>GitHub</span>
+            </a>
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-btn project-btn-primary"
+              >
+                <span>Live Demo</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  const filterBtns = document.querySelectorAll('[data-project-filter]');
+  const projectCards = document.querySelectorAll('[data-project-category]');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-project-filter');
+      filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+
+      projectCards.forEach((card) => {
+        const cat = card.getAttribute('data-project-category');
+        const show = selected === 'All' || cat === selected;
+        card.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
+</script>
