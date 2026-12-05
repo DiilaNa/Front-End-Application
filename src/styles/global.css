@@ -1,0 +1,274 @@
+/* ==========================================================================
+   Global Theme Variables & Base Styles
+   Harmonious Light & Dark Mode Palette (Indigo + Cyan/Teal)
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg-primary: #0b1120;
+  --bg-secondary: #0f172a;
+  --bg-surface: rgba(17, 24, 39, 0.72);
+  --bg-surface-solid: #111827;
+  --bg-surface-hover: rgba(30, 41, 59, 0.85);
+  --bg-glass: rgba(15, 23, 42, 0.72);
+  --bg-subtle: rgba(255, 255, 255, 0.04);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border-color: rgba(148, 163, 184, 0.16);
+  --border-hover: rgba(99, 102, 241, 0.45);
+
+  --accent-primary: #6366f1;
+  --accent-primary-hover: #818cf8;
+  --accent-secondary: #06b6d4;
+  --accent-soft: rgba(99, 102, 241, 0.14);
+  --accent-cyan-soft: rgba(6, 182, 212, 0.14);
+  --accent-gradient: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+  --accent-text-gradient: linear-gradient(135deg, #a5b4fc 0%, #22d3ee 100%);
+
+  --success-color: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.14);
+
+  --shadow-sm: 0 4px 16px rgba(2, 6, 23, 0.35);
+  --shadow-md: 0 10px 30px rgba(2, 6, 23, 0.45);
+  --shadow-glow: 0 0 32px rgba(99, 102, 241, 0.18);
+
+  --nav-active-bg: #4f46e5;
+  --nav-active-text: #ffffff;
+  --orb-1: rgba(99, 102, 241, 0.14);
+  --orb-2: rgba(6, 182, 212, 0.12);
+}
+
+[data-theme="light"] {
+  --bg-primary: #d8e0ec;
+  --bg-secondary: #cbd5e4;
+  --bg-surface: rgba(235, 240, 247, 0.88);
+  --bg-surface-solid: #e8eef6;
+  --bg-surface-hover: #f1f5f9;
+  --bg-glass: rgba(216, 224, 236, 0.86);
+  --bg-subtle: rgba(15, 23, 42, 0.07);
+
+  --text-primary: #0f172a;
+  --text-secondary: #1e293b;
+  --text-muted: #475569;
+
+  --border-color: rgba(15, 23, 42, 0.15);
+  --border-hover: rgba(67, 56, 202, 0.48);
+
+  --accent-primary: #4338ca;
+  --accent-primary-hover: #3730a3;
+  --accent-secondary: #0e7490;
+  --accent-soft: rgba(67, 56, 202, 0.14);
+  --accent-cyan-soft: rgba(14, 116, 144, 0.14);
+  --accent-gradient: linear-gradient(135deg, #4338ca 0%, #0e7490 100%);
+  --accent-text-gradient: linear-gradient(135deg, #3730a3 0%, #0e7490 100%);
+
+  --success-color: #047857;
+  --success-soft: rgba(4, 120, 87, 0.15);
+
+  --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.09);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.13);
+  --shadow-glow: 0 8px 30px rgba(67, 56, 202, 0.18);
+
+  --nav-active-bg: #4338ca;
+  --nav-active-text: #ffffff;
+  --orb-1: rgba(67, 56, 202, 0.13);
+  --orb-2: rgba(14, 116, 144, 0.13);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient Background Glows */
+.bg-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-ambient::before,
+.bg-ambient::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+}
+
+.bg-ambient::before {
+  width: 34rem;
+  height: 34rem;
+  top: -8rem;
+  right: -6rem;
+  background: var(--orb-1);
+}
+
+.bg-ambient::after {
+  width: 30rem;
+  height: 30rem;
+  bottom: 5%;
+  left: -8rem;
+  background: var(--orb-2);
+}
+
+/* Main Content Wrapper (accounts for left desktop dock) */
+.page-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .page-shell {
+    padding-left: 5.5rem;
+  }
+}
+
+.section-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 5.25rem 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .section-container {
+    padding: 4rem 1.15rem;
+  }
+}
+
+/* Shared Section Header */
+.section-header {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 3.25rem;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-hover);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  background: var(--accent-text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-subtitle {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+/* Shared Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.85rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #ffffff;
+  background: var(--accent-gradient);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: var(--shadow-glow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.85rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  background: var(--bg-surface-hover);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: 5.5rem;
+  }
+}
