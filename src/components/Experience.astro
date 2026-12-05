@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import codimiteLogo from '../assets/experience/codimite_logo.jpeg';
+import '../styles/experience.css';
+
+const experiences = [
+  {
+    branch: 'feat/ase-django-fastapi',
+    sha: 'c9f4e21',
+    status: 'HEAD • Current',
+    isHead: true,
+    role: 'Associate Software Engineer (ASE)',
+    company: 'Codimite',
+    period: 'Sep 1, 2026 – Present',
+    summary:
+      'Architecting and maintaining scalable backend services and web applications using Django & FastAPI alongside clean, responsive HTML/CSS interfaces.',
+    skills: ['Django', 'FastAPI', 'Python', 'HTML', 'CSS', 'REST APIs'],
+  },
+  {
+    branch: 'feat/intern-php',
+    sha: '8a1b704',
+    status: 'Merged',
+    isHead: false,
+    role: 'Intern Software Engineer',
+    company: 'Codimite',
+    period: 'May 18, 2026 – Sep 1, 2026',
+    summary:
+      'Contributed to production web applications using PHP, building backend features, database queries, and responsive UI components.',
+    skills: ['PHP', 'HTML', 'CSS', 'JavaScript', 'MySQL'],
+  },
+];
+---
+
+<section id="experience" class="section-container">
+  <div class="section-header">
+    <span class="section-badge">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+      <span>Work Experience</span>
+    </span>
+    <h2 class="section-title">Career Branch History</h2>
+    <p class="section-subtitle">
+      My engineering progression at Codimite, tracked like a GitHub branch workflow
+    </p>
+  </div>
+
+  <div class="exp-branch-wrapper">
+    <div class="gh-repo-bar">
+      <div class="gh-repo-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        <span>dilan / codimite-experience</span>
+      </div>
+      <span class="gh-branch-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+        <span>main</span>
+      </span>
+    </div>
+
+    <div class="gh-timeline">
+      {experiences.map((exp) => (
+        <article class={`gh-commit ${exp.isHead ? 'is-head' : ''}`}>
+          <span class="gh-commit-dot" aria-hidden="true"></span>
+          <div class="gh-card">
+            <div class="gh-card-header">
+              <div class="gh-ref-group">
+                <span class="gh-ref-pill">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                  <span>{exp.branch}</span>
+                </span>
+                <span class={exp.isHead ? 'gh-head-tag' : 'gh-merged-tag'}>
+                  {exp.status}
+                </span>
+              </div>
+
+              <div class="gh-commit-meta">
+                <span class="gh-sha">{exp.sha}</span>
+              </div>
+            </div>
+
+            <div class="gh-card-body">
+              <div class="gh-logo-box">
+                <Image src={codimiteLogo} alt={exp.company} class="gh-logo-img" width={120} height={120} />
+              </div>
+
+              <div>
+                <h3 class="gh-role">{exp.role}</h3>
+                <div class="gh-company-period">
+                  <span class="gh-company">{exp.company}</span>
+                  <span class="gh-sep">•</span>
+                  <span class="gh-period">{exp.period}</span>
+                </div>
+                <p class="gh-summary">{exp.summary}</p>
+                <div class="gh-skills">
+                  {exp.skills.map((skill) => (
+                    <span class="gh-skill-tag">{skill}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

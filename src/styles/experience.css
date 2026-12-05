@@ -1,0 +1,275 @@
+/* ==========================================================================
+   Experience Section Styles (Modern GitHub Branch & Commit Graph)
+   ========================================================================== */
+
+.exp-branch-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.gh-repo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: 1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  margin-bottom: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.gh-repo-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.gh-branch-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent-secondary);
+  background: var(--accent-cyan-soft);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.gh-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding-left: 3rem;
+}
+
+/* Main vertical GitHub branch rail */
+.gh-timeline::before {
+  content: '';
+  position: absolute;
+  left: 1.05rem;
+  top: 1.4rem;
+  bottom: 1.4rem;
+  width: 3px;
+  border-radius: 9999px;
+  background: var(--accent-gradient);
+  opacity: 0.6;
+}
+
+.gh-commit {
+  position: relative;
+}
+
+/* Commit dot on the main rail */
+.gh-commit-dot {
+  position: absolute;
+  left: -2.47rem;
+  top: 1.65rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 9999px;
+  background: var(--bg-primary);
+  border: 3px solid var(--accent-primary);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  z-index: 2;
+}
+
+.gh-commit.is-head .gh-commit-dot {
+  border-color: var(--success-color);
+  box-shadow: 0 0 0 5px var(--success-soft);
+}
+
+/* Curved branch-out connector */
+.gh-commit::before {
+  content: '';
+  position: absolute;
+  left: -1.35rem;
+  top: 2.15rem;
+  width: 1.35rem;
+  height: 2px;
+  background: var(--border-hover);
+}
+
+.gh-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gh-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.gh-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.gh-ref-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gh-ref-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.7rem;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-hover);
+}
+
+.gh-head-tag {
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--success-color);
+  background: var(--success-soft);
+}
+
+.gh-merged-tag {
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.gh-commit-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.gh-sha {
+  padding: 0.16rem 0.45rem;
+  border-radius: 0.4rem;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.gh-card-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.gh-logo-box {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.95rem;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface-solid);
+  flex-shrink: 0;
+}
+
+.gh-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gh-role {
+  margin: 0 0 0.2rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.gh-company-period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.88rem;
+}
+
+.gh-company {
+  font-weight: 700;
+  color: var(--accent-secondary);
+}
+
+.gh-sep {
+  color: var(--text-muted);
+}
+
+.gh-period {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.gh-summary {
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.gh-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.gh-skill-tag {
+  padding: 0.28rem 0.7rem;
+  border-radius: 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+@media (max-width: 560px) {
+  .gh-timeline {
+    padding-left: 2.2rem;
+  }
+  .gh-timeline::before {
+    left: 0.75rem;
+  }
+  .gh-commit-dot {
+    left: -1.97rem;
+  }
+  .gh-commit::before {
+    left: -0.9rem;
+    width: 0.9rem;
+  }
+  .gh-card-body {
+    flex-direction: column;
+  }
+}

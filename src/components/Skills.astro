@@ -1,0 +1,151 @@
+---
+import '../styles/skills.css';
+
+const d = (path: string) => `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${path}.svg`;
+
+const skillCategories = [
+  {
+    id: 'backend',
+    label: 'Backend Development',
+    skills: [
+      { name: 'Django', icon: d('django/django-plain') },
+      { name: 'FastAPI', icon: d('fastapi/fastapi-original') },
+      { name: 'PHP', icon: d('php/php-original') },
+      { name: 'Java', icon: d('java/java-original') },
+      { name: 'Spring Boot', icon: d('spring/spring-original') },
+      { name: 'Spring', icon: d('spring/spring-original') },
+      { name: 'Node.js', icon: d('nodejs/nodejs-original') },
+      { name: 'Express.js', icon: d('express/express-original') },
+      { name: 'JSP', icon: null },
+      { name: 'REST APIs', icon: null },
+    ],
+  },
+  {
+    id: 'frontend',
+    label: 'Frontend Development',
+    skills: [
+      { name: 'React', icon: d('react/react-original') },
+      { name: 'TypeScript', icon: d('typescript/typescript-original') },
+      { name: 'JavaScript', icon: d('javascript/javascript-original') },
+      { name: 'HTML5', icon: d('html5/html5-original') },
+      { name: 'CSS3', icon: d('css3/css3-original') },
+      { name: 'Tailwind CSS', icon: d('tailwindcss/tailwindcss-original') },
+      { name: 'React Native', icon: d('react/react-original') },
+      { name: 'Redux Toolkit', icon: d('redux/redux-original') },
+      { name: 'NativeWind', icon: d('tailwindcss/tailwindcss-original') },
+      { name: 'SASS', icon: d('sass/sass-original') },
+      { name: 'Bootstrap', icon: d('bootstrap/bootstrap-original') },
+      { name: 'jQuery', icon: d('jquery/jquery-original') },
+    ],
+  },
+  {
+    id: 'database',
+    label: 'Database & Tools',
+    skills: [
+      { name: 'MySQL', icon: d('mysql/mysql-original') },
+      { name: 'MongoDB', icon: d('mongodb/mongodb-original') },
+      { name: 'Firebase', icon: d('firebase/firebase-original') },
+      { name: 'Mongoose', icon: d('mongoose/mongoose-original') },
+      { name: 'Git', icon: d('git/git-original') },
+      { name: 'GitHub', icon: d('github/github-original') },
+      { name: 'Vercel', icon: d('vercel/vercel-original') },
+      { name: 'Axios', icon: d('axios/axios-plain') },
+      { name: 'Postman', icon: d('postman/postman-original') },
+    ],
+  },
+  {
+    id: 'datascience',
+    label: 'Data Science & ML',
+    skills: [
+      { name: 'Python', icon: d('python/python-original') },
+      { name: 'Pandas', icon: d('pandas/pandas-original') },
+      { name: 'NumPy', icon: d('numpy/numpy-original') },
+      { name: 'Scikit-Learn', icon: d('scikitlearn/scikitlearn-original') },
+      { name: 'Seaborn', icon: null },
+      { name: 'Plotly Express', icon: d('plotly/plotly-original') },
+      { name: 'Matplotlib', icon: d('matplotlib/matplotlib-original') },
+      { name: 'Jupyter', icon: d('jupyter/jupyter-original') },
+      { name: 'Streamlit', icon: d('streamlit/streamlit-original') },
+    ],
+  },
+];
+---
+
+<section id="skills" class="section-container">
+  <div class="section-header">
+    <span class="section-badge">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      <span>Tech Stack</span>
+    </span>
+    <h2 class="section-title">Skills & Technologies</h2>
+    <p class="section-subtitle">
+      A focused view of the technologies and tools I actively work with
+    </p>
+  </div>
+
+  <div class="skills-tabs" role="tablist" aria-label="Skill categories">
+    {skillCategories.map((cat, idx) => (
+      <button
+        type="button"
+        class={`skills-tab-btn ${idx === 0 ? 'active' : ''}`}
+        data-skill-tab={cat.id}
+        role="tab"
+        aria-selected={idx === 0 ? 'true' : 'false'}
+      >
+        {cat.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="skills-panel">
+    {skillCategories.map((cat, idx) => (
+      <div class={`skills-category-pane ${idx === 0 ? 'active' : ''}`} data-skill-pane={cat.id}>
+        <div class="skills-panel-header">
+          <h3 class="skills-panel-title">{cat.label}</h3>
+          <span class="skills-count-badge">{cat.skills.length} Technologies</span>
+        </div>
+
+        <div class="skills-grid">
+          {cat.skills.map((skill) => (
+            <div class="skill-card">
+              <div class="skill-icon-box">
+                {skill.icon ? (
+                  <img
+                    src={skill.icon}
+                    alt={`${skill.name} icon`}
+                    class="skill-icon-img"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span class="skill-icon-fallback" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  </span>
+                )}
+              </div>
+              <span class="skill-name">{skill.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const tabBtns = document.querySelectorAll('[data-skill-tab]');
+  const panes = document.querySelectorAll('[data-skill-pane]');
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-skill-tab');
+      tabBtns.forEach((b) => {
+        const isMatch = b.getAttribute('data-skill-tab') === target;
+        b.classList.toggle('active', isMatch);
+        b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      });
+      panes.forEach((p) => {
+        p.classList.toggle('active', p.getAttribute('data-skill-pane') === target);
+      });
+    });
+  });
+</script>
