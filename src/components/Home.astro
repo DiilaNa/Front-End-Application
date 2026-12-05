@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import profileImg from '../assets/Profile.jpg';
+import '../styles/home.css';
+---
+
+<section id="home" class="hero-section">
+  <div class="section-container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-status-pill">
+          <span class="status-dot"></span>
+          <span>Associate Software Engineer @ Codimite</span>
+        </div>
+
+        <p class="hero-greeting">Hello, I'm</p>
+        <h1 class="hero-name">
+          Dilan <span class="hero-name-accent">Liyanaarachchi</span>
+        </h1>
+
+        <div class="hero-role-row">
+          <span>I build as a</span>
+          <span class="hero-typing" id="hero-typing-text">Full Stack Developer</span>
+        </div>
+
+        <p class="hero-bio">
+          Passionate Software Engineer crafting clean, scalable web applications and intelligent data-driven solutions with Django, FastAPI, React, PHP, and Python.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>Contact Me</span>
+          </a>
+          <a href="#projects" class="btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span>Explore Projects</span>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-value">1+</span>
+            <span class="stat-label">Years Experience</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">14+</span>
+            <span class="stat-label">Projects Built</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">2+</span>
+            <span class="stat-label">Certifications</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="portrait-frame">
+          <Image
+            src={profileImg}
+            alt="Dilan Liyanaarachchi"
+            class="portrait-img"
+            width={700}
+            height={700}
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+    <span>Scroll</span>
+  </a>
+</section>
+
+<script>
+  const roles = [
+    'Associate Software Engineer',
+    'Full Stack Developer',
+    'Django & FastAPI Builder',
+    'Data Science Enthusiast',
+  ];
+  const el = document.getElementById('hero-typing-text');
+  if (el) {
+    let roleIdx = 0;
+    let charIdx = roles[0].length;
+    let deleting = true;
+
+    const tick = () => {
+      const current = roles[roleIdx];
+      if (deleting) {
+        charIdx--;
+        el.textContent = current.slice(0, charIdx);
+        if (charIdx <= 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          setTimeout(tick, 350);
+          return;
+        }
+        setTimeout(tick, 45);
+      } else {
+        charIdx++;
+        el.textContent = current.slice(0, charIdx);
+        if (charIdx >= current.length) {
+          deleting = true;
+          setTimeout(tick, 1800);
+          return;
+        }
+        setTimeout(tick, 75);
+      }
+    };
+
+    setTimeout(tick, 1800);
+  }
+</script>
