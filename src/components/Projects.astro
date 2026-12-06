@@ -17,7 +17,17 @@ import ticTacToeImg from '../assets/projects/tic-tac-toe.png';
 import rpsImg from '../assets/projects/RpsGame.png';
 import chatImg from '../assets/projects/whatsapp.png';
 
-const projects = [
+type Project = {
+  title: string;
+  category: string;
+  description: string;
+  image: ImageMetadata;
+  tech: string[];
+  github: string;
+  demo?: string;
+};
+
+const projects: Project[] = [
   {
     title: 'Movie Recommender App',
     category: 'Data Science & ML',
