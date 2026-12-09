@@ -14,41 +14,81 @@ import portfolioImg from '../assets/projects/portfolio.png';
 import mentalHealthImg from '../assets/projects/MentalHealthCenter.png';
 import petCareImg from '../assets/projects/PerCareCenter.png';
 import ticTacToeImg from '../assets/projects/tic-tac-toe.png';
-import rpsImg from '../assets/projects/RpsGame.png';
 import chatImg from '../assets/projects/whatsapp.png';
+import PHImg from '../assets/projects/Phishing-URL.png';
+import AGMS from '../assets/projects/AGMS.jpeg';
+import BlogPoster from '../assets/projects/Blog-Poster.jpeg';
 
-const projects = [
+type Project = {
+  title: string;
+  category: string;
+  description: string;
+  image: ImageMetadata;
+  tech: string[];
+  github: string;
+  demo?: string;
+};
+
+const projects: Project[] = [
+  {
+    title: 'Phishing URL Detector',
+    category: 'Data Science & ML',
+    description: 'Real-time Phishing URL Detector.',
+    image: PHImg,
+    tech: ['Python', 'Fast-API', 'Svelte'],
+    github: 'https://github.com/DiilaNa/Phishing-URL-Detecting-Application.git',
+    demo:'https://diilana.github.io/Phishing-URL-Detecting-Application'
+  },
   {
     title: 'Movie Recommender App',
     category: 'Data Science & ML',
     description: 'A content-based movie recommender system using TF-IDF and cosine similarity to suggest similar movies.',
     image: movieImg,
     tech: ['Python', 'Pandas', 'Scikit-learn', 'NumPy', 'Streamlit'],
-    github: 'https://github.com/DiilaNa',
+    github: 'https://github.com/DiilaNa/Movie-Recommendation-App.git',
+    demo: 'https://movie-recommendation-app-74mux7mwl8vazsgfshaavp.streamlit.app'
   },
   {
     title: 'KEEPIFY – The Warranty Tracker',
-    category: 'Web Development',
+    category: 'Full stack Development',
     description: 'A digital solution to store, track, and manage product warranties in one place.',
     image: keepifyImg,
     tech: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
-    github: 'https://github.com/DiilaNa',
+    github: 'https://github.com/DiilaNa/Keepify-The_Product_Warranty_Tracker-FrontEnd.git',
+    demo:'https://keepify-the-product-warranty-tracke.vercel.app'
+  },
+  {
+    title: 'Blog-Poster',
+    category: 'Java Development',
+    description: 'Microservice Archutecture Project Deployed on GCP.',
+    image: BlogPoster,
+    tech: ['SpringBoot', 'GCP', 'CI/D'],
+    github: 'https://github.com/DiilaNa/Blog-Poster-Project-Platform.git',
+  },
+  {
+    title: 'Automated Greenhouse Mng System',
+    category: 'Java Development',
+    description: 'SpringBoot + Go + fastAPi Microservice Archutecture Project.',
+    image: AGMS,
+    tech: ['SpringBoot', 'GO', 'FASTAPI'],
+    github: 'https://github.com/DiilaNa/Blog-Poster-Project-Platform.git',
   },
   {
     title: 'NEEDITDONE – Household Services Platform',
-    category: 'Java',
+    category: 'Java Development',
     description: 'A platform that makes it easy to find help for small household jobs and service bookings.',
     image: needitdoneImg,
     tech: ['Spring Boot', 'MySQL', 'JavaScript', 'HTML', 'CSS', 'Hibernate'],
-    github: 'https://github.com/DiilaNa',
+    github: 'https://github.com/DiilaNa/NeedItDone-Job_Posting_Platform.git',
   },
   {
     title: 'Smart-Blog – Blog Posting Platform',
-    category: 'Web Development',
+    category: 'Full stack Development',
     description: 'Self-study project based on MERN Stack focusing on clean UI/UX and secure user interactions.',
     image: smartblogImg,
     tech: ['MongoDB', 'React', 'Express.js', 'Node.js', 'TypeScript', 'Tailwind CSS'],
-    github: 'https://github.com/DiilaNa',
+    github: 'https://github.com/DiilaNa/Simple-Blogs-Posting-Appplication-FrontEND.git',
+    demo: 'https://sample-full-stack-appplication-blog-five.vercel.app'
   },
   {
     title: 'Hospital Diabetes Readmission Analysis',
@@ -56,88 +96,81 @@ const projects = [
     description: 'Healthcare data science project analyzing diabetic patient readmissions using preprocessing, EDA, and interactive visuals.',
     image: dsDashboardImg,
     tech: ['Python', 'Pandas', 'NumPy', 'Plotly', 'Streamlit'],
-    github: 'https://github.com/DiilaNa',
+    github: 'https://github.com/DiilaNa/Analyzing-diabetic-patient-readmissions.git',
+    demo:'https://prefixers-analyzing-diabetic-patient-readmissions.streamlit.app'
   },
   {
     title: 'BOOKME – Ticket Booking System',
-    category: 'Web Development',
+    category: 'Java Development',
     description: 'BookMe streamlines campus event ticketing for university students and organizers.',
     image: bookmeImg,
     tech: ['TypeScript', 'React', 'Spring Boot', 'MongoDB', 'SASS'],
-    github: 'https://github.com/DiilaNa',
+    github: 'https://github.com/DiilaNa/BookMe-University_Events_Ticket_Booking_System.git',
   },
   {
     title: 'Complaint Management System',
-    category: 'Web Development',
+    category: 'Java Development',
     description: 'A web-based system to manage, track, and resolve user complaints efficiently.',
     image: complaintImg,
     tech: ['HTML', 'CSS', 'JSP', 'JavaScript', 'Bootstrap', 'MySQL'],
-    github: 'https://github.com/DiilaNa',
+    github: 'https://github.com/DiilaNa/Complaints-Management_System.git',
   },
   {
-    title: 'Expense Tracker (Cash Stash)',
-    category: 'Mobile App Development',
+    title: 'Expense Tracker',
+    category: 'Full stack Development',
     description: 'An Android mobile application developed using React Native to keep track of your expenses.',
     image: expenseImg,
     tech: ['React Native', 'Expo Router', 'NativeWind', 'Firebase', 'TypeScript'],
-    github: 'https://github.com/DiilaNa',
+    github: 'https://github.com/DiilaNa/Cash-Stash-Expense-Tracker.git',
   },
   {
-    title: 'Portfolio Website Design 01',
-    category: 'Web Development',
+    title: 'Portfolio Website Design',
+    category: 'Full stack Development',
     description: 'Modern, responsive personal portfolio website with smooth animations and clean typography.',
     image: portfolioImg,
-    tech: ['HTML5', 'CSS3', 'JavaScript'],
-    github: 'https://github.com/DiilaNa',
+    tech: ['React', 'Tailwind Css', 'TypeScript'],
+    github: 'https://github.com/DiilaNa/My_Portfolio-React.git',
+    demo: 'https://my-portafolio-react-dilan-liyanaarachchis-projects.vercel.app',
   },
   {
-    title: 'Mental Health Care Center',
-    category: 'Java',
+    title: 'Mental Health Care Center- JavaFX',
+    category: 'Java Development',
     description: 'A standalone desktop management application built with JavaFX and Hibernate ORM.',
     image: mentalHealthImg,
     tech: ['JavaFX', 'MySQL', 'Hibernate'],
-    github: 'https://github.com/DiilaNa',
+    github: 'https://github.com/DiilaNa/Serenity_Mental_Health_Therapy_Center-Hibernate.git',
   },
   {
-    title: 'Pet Care Management System',
-    category: 'Java',
+    title: 'Pet Care Management System JavaFX',
+    category: 'Java Development',
     description: 'A standalone desktop application to manage veterinary and pet care records.',
     image: petCareImg,
     tech: ['JavaFX', 'MySQL'],
-    github: 'https://github.com/DiilaNa',
+    github: 'https://github.com/DiilaNa/Pet-Care-Mng-System-Layered_Architecture.git',
   },
   {
     title: 'Tic-Tac-Toe AI Game',
-    category: 'Java',
+    category: 'Java Development',
     description: 'Man vs AI desktop game developed using the Minimax algorithm.',
     image: ticTacToeImg,
     tech: ['JavaFX', 'SceneBuilder'],
-    github: 'https://github.com/DiilaNa',
-  },
-  {
-    title: 'Rock Paper Scissor Game',
-    category: 'Java',
-    description: 'Interactive desktop game developed to play Rock Paper Scissors.',
-    image: rpsImg,
-    tech: ['JavaFX', 'SceneBuilder'],
-    github: 'https://github.com/DiilaNa',
+    github: 'https://github.com/DiilaNa/Tic-Tac-Toe-Game-Application.git',
   },
   {
     title: 'Group Chat Application',
-    category: 'Web Development',
+    category: 'Java Development',
     description: 'Real-time group chat application built using Java Sockets.',
     image: chatImg,
     tech: ['JavaFX', 'SceneBuilder', 'Sockets'],
-    github: 'https://github.com/DiilaNa',
+    github: 'https://github.com/DiilaNa/Chat-Appication-Using-SocketIO.git',
   },
 ];
 
 const filters = [
   'All',
-  'Web Development',
-  'Java',
+  'Full stack Development',
+  'Java Development',
   'Data Science & ML',
-  'Mobile App Development',
 ];
 ---
 
@@ -193,17 +226,27 @@ const filters = [
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              class={`project-btn ${project.demo ? 'project-btn-secondary' : 'project-btn-primary'}`}
+              class="project-btn project-btn-primary"
             >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                <path d="M9 18c-4.51 2-5-2-7-2" />
+              </svg>
               <span>GitHub</span>
             </a>
+
             {project.demo && (
               <a
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="project-btn project-btn-primary"
+                class="project-btn project-btn-secondary"
               >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
                 <span>Live Demo</span>
               </a>
             )}
