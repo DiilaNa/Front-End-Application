@@ -2,6 +2,48 @@
    Home / Hero Section Styles (Fresh Split Personal Design)
    ========================================================================== */
 
+   /* Blogs Button */
+   /* Top Right Blog Button */
+.hero-blog-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-blog-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-blog-btn svg {
+  color: var(--accent-secondary);
+}
+
+@media (max-width: 640px) {
+  .hero-blog-btn {
+    top: 1rem;
+    right: 1rem;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8rem;
+  }
+}
+
 .hero-section {
   min-height: 100vh;
   display: flex;
